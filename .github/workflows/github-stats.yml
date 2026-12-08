@@ -1,0 +1,76 @@
+name: Generate Stats Images
+
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash -euxo pipefail {0}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check ACCESS_TOKEN secret
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+        run: |
+          if [ -z "${ACCESS_TOKEN:-}" ]; then
+            echo "::notice::Add repository secret ACCESS_TOKEN (classic PAT with read:user, user:email, repo) to enable automated daily stats refresh."
+            exit 0
+          fi
+
+      - uses: actions/checkout@v4
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+        with:
+          version: 0.16.0
+
+      - name: Build jstrieb/github-stats
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+        run: |
+          git clone --depth 1 https://github.com/jstrieb/github-stats.git /tmp/github-stats-src
+          cd /tmp/github-stats-src
+          zig build
+
+      - name: Prepare generated branch
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin generated; then
+            git checkout -B generated origin/generated
+          else
+            git checkout --orphan generated
+            git rm -rf . || true
+          fi
+
+      - name: Generate images
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          EXCLUDE_REPOS: ${{ secrets.EXCLUDE_REPOS || 'helmipradita/helmipradita' }}
+          EXCLUDE_LANGS: ${{ secrets.EXCLUDE_LANGS }}
+          EXCLUDE_PRIVATE: "false"
+          SILENT: "true"
+          MAX_RETRIES: 5
+        run: |
+          /tmp/github-stats-src/zig-out/bin/github-stats \
+            --overview-output-file overview.svg \
+            --languages-output-file languages.svg
+
+      - name: Commit to generated branch
+        if: ${{ secrets.ACCESS_TOKEN != '' }}
+        run: |
+          git add overview.svg languages.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(stats): update generated stats images"
+            git push origin generated
+          fi

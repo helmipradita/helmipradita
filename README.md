@@ -43,17 +43,11 @@ Building resilient backend services, multi-cloud Infrastructure as Code, and obs
 ## 📊 My GitHub Stats
 
 <p align="center">
-  <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">
-    <img width="49%" alt="helmipradita's GitHub Stats" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=helmipradita&theme=github_dark" />
-  </a>
-  <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">
-    <img width="49%" alt="helmipradita's Top Languages" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=helmipradita&theme=github_dark" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/DenverCoder1/github-readme-streak-stats">
-    <img width="68%" alt="helmipradita's GitHub Streak" src="https://streak-stats.demolab.com?user=helmipradita&background=0D1117&border=30363D&stroke=30363D&ring=58A6FF&fire=58A6FF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=58A6FF&sideLabels=C9D1D9&dates=8B949E&date_format=j%20M%5B%20Y%5D" />
+  <a href="https://github.com/jstrieb/github-stats">
+    <img width="49%" alt="helmipradita's GitHub Overview" src="https://github.com/helmipradita/helmipradita/blob/generated/overview.svg?raw=true#gh-dark-mode-only" />
+    <img width="49%" alt="helmipradita's Top Languages" src="https://github.com/helmipradita/helmipradita/blob/generated/languages.svg?raw=true#gh-dark-mode-only" />
+    <img width="49%" alt="helmipradita's GitHub Overview" src="https://github.com/helmipradita/helmipradita/blob/generated/overview.svg?raw=true#gh-light-mode-only" />
+    <img width="49%" alt="helmipradita's Top Languages" src="https://github.com/helmipradita/helmipradita/blob/generated/languages.svg?raw=true#gh-light-mode-only" />
   </a>
 </p>
 
