@@ -44,22 +44,16 @@ Building resilient backend services, multi-cloud Infrastructure as Code, and obs
 
 <p align="center">
   <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">
-    <img alt="helmipradita's Profile Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=helmipradita&theme=github_dark" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">
-    <img alt="helmipradita's GitHub Stats" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=helmipradita&theme=github_dark" />
+    <img width="49%" alt="helmipradita's GitHub Stats" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=helmipradita&theme=github_dark" />
   </a>
   <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">
-    <img alt="helmipradita's Top Languages" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=helmipradita&theme=github_dark" />
+    <img width="49%" alt="helmipradita's Top Languages" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=helmipradita&theme=github_dark" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/DenverCoder1/github-readme-streak-stats">
-    <img alt="helmipradita's GitHub Streak" src="https://streak-stats.demolab.com?user=helmipradita&theme=github-dark-blue&hide_border=true&date_format=j%20M%5B%20Y%5D" />
+    <img width="68%" alt="helmipradita's GitHub Streak" src="https://streak-stats.demolab.com?user=helmipradita&background=0D1117&border=30363D&stroke=30363D&ring=58A6FF&fire=58A6FF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=58A6FF&sideLabels=C9D1D9&dates=8B949E&date_format=j%20M%5B%20Y%5D" />
   </a>
 </p>
 
