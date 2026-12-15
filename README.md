@@ -35,6 +35,16 @@ Building resilient backend services, multi-cloud Infrastructure as Code, and obs
 
 ---
 
+## 📊 GitHub Stats
+
+<p align="center">
+  <img src="https://github-readme-stats-fast.vercel.app/api?username=helmipradita&show_icons=true&include_all_commits=true&count_private=true&theme=dark&bg_color=090a0f&title_color=FF2E9A&text_color=94a3b8&icon_color=FF2E9A&border_color=1e2536&hide_border=false" height="155" alt="Helmi Pradita GitHub Stats" />
+  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=helmipradita&layout=compact&langs_count=8&theme=dark&bg_color=090a0f&title_color=FF2E9A&text_color=94a3b8&border_color=1e2536&hide_border=false" height="155" alt="Helmi Pradita Top Languages" />
+  <img src="https://streak-stats.demolab.com/?user=helmipradita&theme=dark&background=090a0f&border=1e2536&ring=FF2E9A&fire=FF2E9A&currStreakNum=ffffff&sideNums=94a3b8&currStreakLabel=94a3b8&sideLabels=94a3b8&dates=94a3b8&hide_border=false" height="155" alt="Helmi Pradita GitHub Streak" />
+</p>
+
+---
+
 ## 🏅 Badges
 
 <p align="center">
