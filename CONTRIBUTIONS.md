@@ -2,7 +2,7 @@
 
 [Back to profile](README.md)
 
-142 public pull requests merged across 87 external repositories. Dates are UTC.
+135 public pull requests merged across 84 external repositories. Dates are UTC.
 
 ## Cloud & observability
 
@@ -486,18 +486,6 @@
 | --- | --- |
 | 2026-12-10 | [#1453](https://github.com/DietrichGebert/ponytail/pull/1453) fix&#40;hooks&#41;: run shared launchers in Windows PowerShell and cmd.exe |
 
-### [easyManik/FE-AnkasaTicketing](https://github.com/easyManik/FE-AnkasaTicketing) · 1
-
-| Merged | Pull request |
-| --- | --- |
-| 2023-01-01 | [#1](https://github.com/easyManik/FE-AnkasaTicketing/pull/1) Update README.md |
-
-### [easyManik/restApi-belanjaApp](https://github.com/easyManik/restApi-belanjaApp) · 1
-
-| Merged | Pull request |
-| --- | --- |
-| 2023-01-30 | [#1](https://github.com/easyManik/restApi-belanjaApp/pull/1) Delete package-lock.json |
-
 ### [gnoviawan/troupe](https://github.com/gnoviawan/troupe) · 6
 
 | Merged | Pull request |
@@ -535,16 +523,6 @@
 | Merged | Pull request |
 | --- | --- |
 | 2026-12-09 | [#234](https://github.com/Hoaiduc195/rhinotape/pull/234) fix&#40;reasoning&#41;: avoid double-counting extended-thinking tokens inside visible&#95;output&#95;tokens &#40;&#35;225&#41; |
-
-### [kokonior/Javascript-Projects](https://github.com/kokonior/Javascript-Projects) · 5
-
-| Merged | Pull request |
-| --- | --- |
-| 2022-10-18 | [#466](https://github.com/kokonior/Javascript-Projects/pull/466) update helmipradita.js |
-| 2022-10-18 | [#461](https://github.com/kokonior/Javascript-Projects/pull/461) Update helmipradita.js |
-| 2022-10-17 | [#465](https://github.com/kokonior/Javascript-Projects/pull/465) Update helmipradita.js |
-| 2022-10-17 | [#464](https://github.com/kokonior/Javascript-Projects/pull/464) Update helmipradita.js |
-| 2022-10-17 | [#455](https://github.com/kokonior/Javascript-Projects/pull/455) Create helmipradita.js |
 
 ### [opengeos/RustGIS](https://github.com/opengeos/RustGIS) · 2
 

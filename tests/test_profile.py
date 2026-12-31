@@ -18,6 +18,8 @@ class ProfileTests(unittest.TestCase):
         rows = data["prs"]
         self.assertEqual(len(rows), len({(r, n) for r, n, *_ in rows}))
         self.assertFalse(any(r.lower().startswith("helmipradita/") for r, *_ in rows))
+        hidden = {r.lower() for r in json.loads(Path("config/excluded.json").read_text())}
+        self.assertFalse(any(r.lower() in hidden for r, *_ in rows))
         images = render.cached(profile.WALL)
         self.assertEqual(set(images), set(data["owners"]))
         files = profile.build(data, images, data["year"])

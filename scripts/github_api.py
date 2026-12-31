@@ -2,6 +2,7 @@ import base64
 import json
 import subprocess
 from datetime import date, timedelta
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -52,8 +53,15 @@ def collect(start=date(2008, 1, 1), end=None):
 
 
 def fetch(previous, images):
-    rows = sorted(collect(), key=lambda x: (x[2], x[0], x[1]), reverse=True)
-    if not rows or len(rows) < len(previous.get("prs", [])):
+    hidden = {r.lower() for r in json.loads(Path("config/excluded.json").read_text())}
+    rows = sorted(
+        (r for r in collect() if r[0].lower() not in hidden),
+        key=lambda x: (x[2], x[0], x[1]),
+        reverse=True,
+    )
+    if not rows or len(rows) < sum(
+        r[0].lower() not in hidden for r in previous.get("prs", [])
+    ):
         raise ValueError(
             "Unexpected drop in public PR count; review before replacing snapshot"
         )

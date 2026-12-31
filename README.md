@@ -22,7 +22,7 @@ I work on API behavior, developer tooling and the infrastructure behind them. My
 
 <!-- CONTRIBUTIONS:START -->
 
-[![142 merged PRs across 87 external repositories](assets/contributions/overview.svg)](CONTRIBUTIONS.md)
+[![135 merged PRs across 84 external repositories](assets/contributions/overview.svg)](CONTRIBUTIONS.md)
 
 Public PRs merged outside my account. Each project badge links to the changes I contributed.
 
@@ -38,9 +38,9 @@ Public PRs merged outside my account. Each project badge links to the changes I 
 [![Pest Browser · 3](assets/badges/pestphp-pest-plugin-browser.svg)](https://github.com/pestphp/pest-plugin-browser/pulls?q=is%3Apr+is%3Amerged+author%3Ahelmipradita)
 [![T3 Code · 3](assets/badges/pingdotgg-t3code.svg)](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+is%3Amerged+author%3Ahelmipradita)
 
-[![52 project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)
+[![50 project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)
 
-**[Explore all 142 merged PRs across 87 repositories →](CONTRIBUTIONS.md)**
+**[Explore all 135 merged PRs across 84 repositories →](CONTRIBUTIONS.md)**
 
 <!-- CONTRIBUTIONS:END -->
 
