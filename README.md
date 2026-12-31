@@ -74,16 +74,6 @@ Flisk awarded me founding seat **#37 of 100**. The Hall of Fame badge marks my f
 | [Flisk CLI #1513](https://github.com/flisk-sh/flisk-cli/pull/1513) | Supported required environment variables in port publishing expressions. |
 | [GitHub Advisory Database #13457](https://github.com/github/advisory-database/pull/13457) | Documented the fixed Maven release for `nu.validator:validator`. |
 
-## Featured projects
-
-| Project | What you can do |
-| :--- | :--- |
-| [TTLock Dashboard](https://github.com/helmipradita/ttlock-dashboard) | Monitor smart locks and diagnose hardware issues with live telemetry. |
-| [Cloud Infra Kit](https://github.com/helmipradita/cloud-infra-kit) | Provision environments on OCI, AWS or GCP with Terraform and Ansible. |
-| [Docker stacks](https://github.com/helmipradita/docker) | Run local databases, message brokers and monitoring tools with modular Compose files. |
-| [MRT Schedules](https://github.com/helmipradita/mrt-schedules) | Query Jakarta MRT stations and train schedules through a Go REST API. |
-| [Realtime Chat](https://github.com/helmipradita/realtime_chat) | Exchange live messages with Next.js and Upstash Redis. |
-
 ## 📊 GitHub Stats
 
 <p align="center">
