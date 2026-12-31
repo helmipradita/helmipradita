@@ -1,0 +1,6 @@
+{
+  "Cloud & observability": ["grafana", "prometheus", "open-telemetry", "floci-io", "osscontainertools", "CurvineIO", "redis", "eclipse-paho"],
+  "Frameworks & libraries": ["nestjs", "gofiber", "laravel", "rails", "fastify", "nodejs", "actix", "micronaut-projects", "spatie", "tighten", "charmbracelet", "xendit"],
+  "Developer tools": ["flisk-sh", "pingdotgg", "pestphp", "fastlane", "neilotoole", "cooklang", "stablyai", "rtk-ai", "tt-a1i"],
+  "Security advisories": ["github"]
+}

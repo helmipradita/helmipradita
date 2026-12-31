@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="805" height="100" viewBox="0 0 805 100" font-family="DejaVu Sans, sans-serif">
+<title>142 merged PRs across 87 external repositories</title>
+<rect width="805" height="100" rx="14" fill="#10141E"/>
+<text x="22" y="49" font-size="32" fill="#FF2E9A" font-weight="700">142</text><text x="22" y="77" font-size="14" fill="#F1F5F9" font-weight="500">Merged PRs</text><text x="223" y="49" font-size="32" fill="#BBA3FF" font-weight="700">87</text><text x="223" y="77" font-size="14" fill="#F1F5F9" font-weight="500">Repositories</text><text x="424" y="49" font-size="32" fill="#67E8F9" font-weight="700">38</text><text x="424" y="77" font-size="14" fill="#F1F5F9" font-weight="500">Organizations</text><text x="625" y="49" font-size="32" fill="#4ADE80" font-weight="700">135</text><text x="625" y="77" font-size="14" fill="#F1F5F9" font-weight="500">Merged in 2026</text>
+</svg>
