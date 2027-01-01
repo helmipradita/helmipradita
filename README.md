@@ -22,7 +22,7 @@ I work on API behavior, developer tooling and the infrastructure behind them. My
 
 <!-- CONTRIBUTIONS:START -->
 
-[![135 merged PRs across 84 external repositories](assets/contributions/overview.svg)](CONTRIBUTIONS.md)
+[![137 merged PRs across 85 external repositories](assets/contributions/overview.svg)](CONTRIBUTIONS.md)
 
 Selected public repositories where my PRs were merged. Each project badge links to the changes I contributed.
 
@@ -40,7 +40,7 @@ Selected public repositories where my PRs were merged. Each project badge links 
 
 [![50 project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)
 
-**[Explore 135 merged PRs across 84 repositories →](CONTRIBUTIONS.md)**
+**[Explore 137 merged PRs across 85 repositories →](CONTRIBUTIONS.md)**
 
 <!-- CONTRIBUTIONS:END -->
 

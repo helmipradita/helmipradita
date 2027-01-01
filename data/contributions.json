@@ -1,6 +1,18 @@
 {
   "prs": [
     [
+      "tt-a1i/archify",
+      2267,
+      "2027-01-01",
+      "perf(architecture): skip repeated dense layouts that cannot improve the score"
+    ],
+    [
+      "flisk-sh/flisk-import",
+      202,
+      "2026-12-31",
+      "fix(compose): keep required-variable host ports routed with custom error message"
+    ],
+    [
       "gofiber/cli",
       361,
       "2026-12-30",
@@ -863,5 +875,5 @@
     "xendit": "Organization",
     "zzet": "User"
   },
-  "year": 2026
+  "year": 2027
 }

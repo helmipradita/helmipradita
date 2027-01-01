@@ -2,7 +2,7 @@
 
 [Back to profile](README.md)
 
-135 public pull requests merged across 84 external repositories. Dates are UTC.
+137 public pull requests merged across 85 external repositories. Dates are UTC.
 
 ## Cloud & observability
 
@@ -379,6 +379,12 @@
 | 2026-12-26 | [#1395](https://github.com/flisk-sh/flisk-cli/pull/1395) fix&#40;mcp&#41;: return NOT&#95;IN&#95;PROJECT from project&#95;info outside a project |
 | 2026-12-10 | [#663](https://github.com/flisk-sh/flisk-cli/pull/663) fix&#40;logs&#41;: reject --port in local-process projects &#40;&#35;625&#41; |
 
+### [flisk-sh/flisk-import](https://github.com/flisk-sh/flisk-import) · 1
+
+| Merged | Pull request |
+| --- | --- |
+| 2026-12-31 | [#202](https://github.com/flisk-sh/flisk-import/pull/202) fix&#40;compose&#41;: keep required-variable host ports routed with custom error message |
+
 ### [neilotoole/sq](https://github.com/neilotoole/sq) · 1
 
 | Merged | Pull request |
@@ -415,10 +421,11 @@
 | 2026-12-26 | [#43522](https://github.com/stablyai/orca/pull/43522) fix&#40;markdown&#41;: refresh embedded local images when their files change |
 | 2026-11-17 | [#43502](https://github.com/stablyai/orca/pull/43502) fix&#40;orchestration&#41;: show check --terminal syntax in terminal worker preamble |
 
-### [tt-a1i/archify](https://github.com/tt-a1i/archify) · 1
+### [tt-a1i/archify](https://github.com/tt-a1i/archify) · 2
 
 | Merged | Pull request |
 | --- | --- |
+| 2027-01-01 | [#2267](https://github.com/tt-a1i/archify/pull/2267) perf&#40;architecture&#41;: skip repeated dense layouts that cannot improve the score |
 | 2026-12-22 | [#1531](https://github.com/tt-a1i/archify/pull/1531) fix&#40;viewer&#41;: narrow reprobe to font readiness and preset changes |
 
 ## Security advisories
