@@ -114,10 +114,10 @@ def build(data, images, year):
         )
     body = [
         f"[![{summary}](assets/contributions/overview.svg)](CONTRIBUTIONS.md)",
-        "Public PRs merged outside my account. Each project badge links to the changes I contributed.",
+        "Selected public repositories where my PRs were merged. Each project badge links to the changes I contributed.",
         "\n".join(badges),
         f"[![{len(owners)} project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)",
-        f"**[Explore all {len(rows)} merged PRs across {len(grouped)} repositories →](CONTRIBUTIONS.md)**",
+        f"**[Explore {len(rows)} merged PRs across {len(grouped)} repositories →](CONTRIBUTIONS.md)**",
     ]
     readme = replace(Path("README.md").read_text(), "CONTRIBUTIONS", "\n\n".join(body))
     awards = [

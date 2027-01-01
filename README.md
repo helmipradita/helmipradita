@@ -24,7 +24,7 @@ I work on API behavior, developer tooling and the infrastructure behind them. My
 
 [![135 merged PRs across 84 external repositories](assets/contributions/overview.svg)](CONTRIBUTIONS.md)
 
-Public PRs merged outside my account. Each project badge links to the changes I contributed.
+Selected public repositories where my PRs were merged. Each project badge links to the changes I contributed.
 
 [![GoFiber · 4](assets/badges/gofiber-fiber.svg)](https://github.com/gofiber/fiber/pulls?q=is%3Apr+is%3Amerged+author%3Ahelmipradita)
 [![Go Redis · 1](assets/badges/redis-go-redis.svg)](https://github.com/redis/go-redis/pulls?q=is%3Apr+is%3Amerged+author%3Ahelmipradita)
@@ -40,7 +40,7 @@ Public PRs merged outside my account. Each project badge links to the changes I 
 
 [![50 project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)
 
-**[Explore all 135 merged PRs across 84 repositories →](CONTRIBUTIONS.md)**
+**[Explore 135 merged PRs across 84 repositories →](CONTRIBUTIONS.md)**
 
 <!-- CONTRIBUTIONS:END -->
 

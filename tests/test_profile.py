@@ -32,6 +32,21 @@ class ProfileTests(unittest.TestCase):
                 f"https://github.com/{r}/pull/{n})", files[Path("CONTRIBUTIONS.md")]
             )
 
+    @patch("github_api.collect")
+    @patch("github_api.Path.read_text", return_value='["archived/repo"]')
+    def test_exclusion_does_not_mask_unexpected_losses(self, _config, collect):
+        keep = ["sample/project", 1, "2026-12-10", "Fix"]
+        skip = ["ARCHIVED/REPO", 2, "2026-12-11", "Skip"]
+        before = {"prs": [keep, skip], "owners": {"sample": "User"}}
+        collect.return_value = [keep, skip]
+        result = github_api.fetch(before, {"sample": "cached"})
+        self.assertEqual(result["prs"], [keep])
+        self.assertEqual(result["owners"], {"sample": "User"})
+
+        before["prs"].append(["sample/project", 3, "2026-12-12", "Missing"])
+        with self.assertRaisesRegex(ValueError, "Unexpected drop"):
+            github_api.fetch(before, {"sample": "cached"})
+
     def test_markers(self):
         source = "abc<!-- A:START -->old<!-- A:END -->xyz"
         self.assertEqual(
