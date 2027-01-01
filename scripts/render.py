@@ -62,20 +62,31 @@ def metrics(items, width, title):
     return card(width, 100, body, title)
 
 
-def badge(name, color, count, avatar):
-    """Flat-square badge with the organization's cached GitHub avatar."""
-    value = f"{count} PR" + ("s" if count != 1 else "")
-    left = 27 + 7 * len(name)
-    width = left + 10 + 7 * len(value)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="20" viewBox="0 0 {width} 20" role="img">
-<title>{escape(name)} · {value}</title>
-<rect width="{width}" height="20" fill="#24292F"/>
+def badge(name, brand, icons, count=None):
+    """Render the same flat-square label with or without a PR counter."""
+    left = brand["width"]
+    color = brand["color"]
+    icon = icons[brand["icon"]]
+    title = escape(name)
+    width = left
+    counter = ""
+    if count is not None:
+        value = f"{count} PR" + ("s" if count != 1 else "")
+        title += f" · {value}"
+        right = 10 + 7 * len(value)
+        width += right
+        counter = (
+            f'<rect x="{left}" width="{right}" height="20" fill="#24292F"/>'
+            f'<text x="{left + right / 2}" y="14">{value}</text>\n'
+        )
+
+    # Shields flat-square spacing: 14px glyph, 4px gap and 5px outer padding.
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" viewBox="0 0 {width} 20" role="img" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle" text-rendering="geometricPrecision">
+<title>{title}</title>
+<g>
 <rect width="{left}" height="20" fill="{color}"/>
-<rect x="4" y="3" width="14" height="14" fill="white"/>
-<image x="4" y="3" width="14" height="14" xlink:href="{avatar}"/>
-<g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
-<text x="{(left + 18) / 2}" y="14">{escape(name)}</text>
-<text x="{(left + width) / 2}" y="14">{value}</text>
+<svg x="5" y="3" width="14" height="14" viewBox="0 0 24 24"><path d="{icon}"/></svg>
+<text x="{(left + 18) / 2}" y="14" textLength="{left - 28}">{escape(name)}</text>
 </g>
-</svg>
+{counter}</svg>
 '''

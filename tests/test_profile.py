@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from datetime import date
@@ -13,6 +14,31 @@ import update_profile as profile
 
 
 class ProfileTests(unittest.TestCase):
+    def test_stack_and_organization_labels_match(self):
+        config = json.loads(Path("config/badges.json").read_text())
+        stack = {
+            name: ET.parse(path).getroot()
+            for name, path in re.findall(
+                r"!\[([^\]]+)\]\((assets/stack/[^)]+)\)", Path("README.md").read_text()
+            )
+        }
+        self.assertEqual(
+            set(stack), {name for row in config["stack"].values() for name in row}
+        )
+        for owner, name in config["organizations"].items():
+            path = Path(f"assets/badges/{owner}.svg")
+            if name not in stack or not path.exists():
+                continue
+            with self.subTest(name=name):
+                org = ET.parse(path).getroot()
+                label = stack[name]
+                self.assertEqual(
+                    ET.tostring(org.find("{*}g")), ET.tostring(label.find("{*}g"))
+                )
+                self.assertEqual(org.find("{*}rect").get("x"), label.get("width"))
+                for attr in ("height", "font-size", "font-family", "fill"):
+                    self.assertEqual(org.get(attr), label.get(attr))
+
     def test_saved_snapshot(self):
         data = json.loads(profile.DATA.read_text())
         rows = data["prs"]

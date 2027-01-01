@@ -75,7 +75,10 @@ def archive(grouped, recognition):
 
 
 def build(data, images, year):
-    featured = json.loads(Path("config/featured.json").read_text())
+    config = json.loads(Path("config/badges.json").read_text())
+    icons = json.loads(Path("config/icons.json").read_text())
+    featured = config["organizations"]
+    brands = config["brands"]
     recognition = json.loads(Path("config/recognition.json").read_text())
     rows = data["prs"]
     grouped = defaultdict(list)
@@ -111,14 +114,25 @@ def build(data, images, year):
         f"**{len(rows)} merged pull requests** across **{len(grouped)} public repositories** "
         f"owned by {len(orgs)} organizations and {len(owners) - len(orgs)} individual accounts.",
     )
+    stack = ["| Category | Stack |", "| :--- | :--- |"]
+    for category, names in config["stack"].items():
+        labels = []
+        for name in names:
+            slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            path = Path(f"assets/stack/{slug}.svg")
+            files[path] = render.badge(name, brands[name], icons)
+            labels.append(f"![{name}]({path})")
+        stack.append(f"| **{category}** | {' '.join(labels)} |")
+    readme = replace(readme, "STACK", "\n".join(stack))
+
     badges = []
     for owner in sorted(featured, key=lambda key: -owners[key]):
         if owner not in orgs:
             continue
-        name, color = featured[owner]
+        name = featured[owner]
         count = owners[owner]
         path = Path(f"assets/badges/{owner}.svg")
-        files[path] = render.badge(name, color, count, images[owner])
+        files[path] = render.badge(name, brands[name], icons, count)
         query = (
             f"org%3A{owner}+author%3A{github_api.USER}+is%3Apr+is%3Amerged+is%3Apublic"
         )
