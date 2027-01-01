@@ -8,7 +8,8 @@
     {
       "name": "Flisk Hall of Fame at first merge",
       "image": "https://img.shields.io/badge/FLISK%20HALL%20OF%20FAME-%40helmipradita%20%E2%80%A2%201%20merged%20PR-06b6d4?style=for-the-badge&labelColor=07080f",
-      "source": "https://github.com/flisk-sh/flisk-cli/pull/663#issuecomment-7681251143"
+      "source": "https://github.com/flisk-sh/flisk-cli/pull/663#issuecomment-7681251143",
+      "historical": true
     }
   ]
 }

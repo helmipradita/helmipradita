@@ -2,7 +2,9 @@
 
 [Back to profile](README.md)
 
-137 public pull requests merged across 85 external repositories. Dates are UTC.
+![137 merged PRs across 85 repositories](assets/contributions/overview.svg)
+
+Selected public repositories outside my account. Merge dates are in UTC.
 
 ## Cloud & observability
 

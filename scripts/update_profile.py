@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from collections import Counter, defaultdict
+from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -41,7 +42,9 @@ def archive(grouped, recognition):
         "",
         "[Back to profile](README.md)",
         "",
-        f"{sum(map(len, grouped.values()))} public pull requests merged across {len(grouped)} external repositories. Dates are UTC.",
+        f"![{sum(map(len, grouped.values()))} merged PRs across {len(grouped)} repositories](assets/contributions/overview.svg)",
+        "",
+        "Selected public repositories outside my account. Merge dates are in UTC.",
     ]
     categories = json.loads(Path("config/categories.json").read_text())
     sections = {name: [] for name in [*categories, "Other projects"]}
@@ -82,7 +85,7 @@ def build(data, images, year):
             raise ValueError(repo)
         grouped[repo].append((num, day, title))
         owners[repo.split("/")[0]] += 1
-    orgs = list(data["owners"].values()).count("Organization")
+    orgs = {owner for owner in owners if data["owners"][owner] == "Organization"}
     current = sum(day.startswith(str(year)) for _, _, day, _ in rows)
     summary = f"{len(rows)} merged PRs across {len(grouped)} external repositories"
     files = {
@@ -95,42 +98,53 @@ def build(data, images, year):
             [
                 ("Merged PRs", len(rows)),
                 ("Repositories", len(grouped)),
-                ("Organizations", orgs),
+                ("Organizations", len(orgs)),
                 (f"Merged in {year}", current),
             ],
             805,
             summary,
         ),
     }
+    readme = replace(
+        Path("README.md").read_text(),
+        "SUMMARY",
+        f"**{len(rows)} merged pull requests** across **{len(grouped)} public repositories** "
+        f"owned by {len(orgs)} organizations and {len(owners) - len(orgs)} individual accounts.",
+    )
     badges = []
-    for repo, (name, color) in featured.items():
-        if repo not in grouped:
+    for owner in sorted(featured, key=lambda key: -owners[key]):
+        if owner not in orgs:
             continue
-        path = Path("assets/badges/" + repo.replace("/", "-") + ".svg")
-        count = len(grouped[repo])
-        files[path] = render.badge(name, color, count)
+        name, color = featured[owner]
+        count = owners[owner]
+        path = Path(f"assets/badges/{owner}.svg")
+        files[path] = render.badge(name, color, count, images[owner])
+        query = (
+            f"org%3A{owner}+author%3A{github_api.USER}+is%3Apr+is%3Amerged+is%3Apublic"
+        )
         badges.append(
-            f"[![{name} · {count}]({path})](https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged+author%3Ahelmipradita)"
+            f'<a href="https://github.com/search?q={query}&amp;type=pullrequests">'
+            f'<img src="{path}" alt="{escape(name)} · {count}"></a>'
         )
     body = [
-        f"[![{summary}](assets/contributions/overview.svg)](CONTRIBUTIONS.md)",
-        "Selected public repositories where my PRs were merged. Each project badge links to the changes I contributed.",
-        "\n".join(badges),
-        f"[![{len(owners)} project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)",
-        f"**[Explore {len(rows)} merged PRs across {len(grouped)} repositories →](CONTRIBUTIONS.md)**",
+        # Preserve one scrollable line without shrinking individual badges.
+        "<pre>" + " ".join(badges) + "</pre>" if badges else "",
+        "**[Browse the contribution archive →](CONTRIBUTIONS.md)**",
+        (
+            f"<details>\n<summary>Project owners · {len(owners)} accounts</summary>\n\n"
+            "[![Project owners](assets/contributions/wall.svg)](CONTRIBUTIONS.md)\n\n</details>"
+        ),
     ]
-    readme = replace(Path("README.md").read_text(), "CONTRIBUTIONS", "\n\n".join(body))
-    awards = [
-        f"[![{a['name']}]({a['image']})]({a['source']})"
-        for items in recognition.values()
-        for a in items
-    ]
-    readme = replace(
-        readme,
-        "RECOGNITION",
-        "\n".join(awards)
-        + "\n\nFlisk awarded me founding seat **#37 of 100**. The Hall of Fame badge marks my first merge.",
-    )
+    readme = replace(readme, "CONTRIBUTIONS", "\n\n".join(body))
+    awards = {"RECOGNITION": [], "HISTORY": []}
+    for items in recognition.values():
+        for item in items:
+            section = "HISTORY" if item.get("historical") else "RECOGNITION"
+            awards[section].append(
+                f"[![{item['name']}]({item['image']})]({item['source']})"
+            )
+    for section, links in awards.items():
+        readme = replace(readme, section, "\n".join(links))
     files[Path("README.md")] = readme
     return files
 

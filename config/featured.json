@@ -1,13 +1,15 @@
 {
-  "gofiber/fiber": ["GoFiber", "#22D3EE"],
-  "redis/go-redis": ["Go Redis", "#FF766D"],
-  "prometheus/client_golang": ["Prometheus Go", "#FB923C"],
-  "open-telemetry/opentelemetry-go-contrib": ["OpenTelemetry Go", "#FBBF24"],
-  "nodejs/undici": ["Undici", "#4ADE80"],
-  "nestjs/nest-cli": ["NestJS CLI", "#FB7185"],
-  "laravel/docs": ["Laravel Docs", "#FF766D"],
-  "github/advisory-database": ["GitHub Advisory DB", "#C4B5FD"],
-  "flisk-sh/flisk-cli": ["Flisk CLI", "#67E8F9"],
-  "pestphp/pest-plugin-browser": ["Pest Browser", "#F9A8D4"],
-  "pingdotgg/t3code": ["T3 Code", "#BBA3FF"]
+  "nestjs": ["NestJS", "#BC1741"],
+  "gofiber": ["GoFiber", "#006E8A"],
+  "grafana": ["Grafana", "#AE4700"],
+  "flisk-sh": ["Flisk", "#086F85"],
+  "floci-io": ["Floci", "#2755BC"],
+  "laravel": ["Laravel", "#BD3024"],
+  "pestphp": ["Pest", "#904187"],
+  "nodejs": ["Node.js", "#317342"],
+  "pingdotgg": ["Ping.gg", "#6B45AD"],
+  "open-telemetry": ["OpenTelemetry", "#455787"],
+  "redis": ["Redis", "#B32D2D"],
+  "prometheus": ["Prometheus", "#B43B21"],
+  "github": ["GitHub", "#464B58"]
 }

@@ -62,9 +62,20 @@ def metrics(items, width, title):
     return card(width, 100, body, title)
 
 
-def badge(name, color, count):
-    text = f"{name}  ·  {count} PR" + ("s" if count != 1 else "")
-    body = f'<circle cx="13" cy="15" r="4" fill="{color}"/>' + label(
-        24, 20, text, 13, WHITE, 600
-    )
-    return card(35 + len(text) * 8, 30, body, text, 7)
+def badge(name, color, count, avatar):
+    """Flat-square badge with the organization's cached GitHub avatar."""
+    value = f"{count} PR" + ("s" if count != 1 else "")
+    left = 27 + 7 * len(name)
+    width = left + 10 + 7 * len(value)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="20" viewBox="0 0 {width} 20" role="img">
+<title>{escape(name)} · {value}</title>
+<rect width="{width}" height="20" fill="#24292F"/>
+<rect width="{left}" height="20" fill="{color}"/>
+<rect x="4" y="3" width="14" height="14" fill="white"/>
+<image x="4" y="3" width="14" height="14" xlink:href="{avatar}"/>
+<g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+<text x="{(left + 18) / 2}" y="14">{escape(name)}</text>
+<text x="{(left + width) / 2}" y="14">{value}</text>
+</g>
+</svg>
+'''

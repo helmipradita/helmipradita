@@ -18,7 +18,9 @@ class ProfileTests(unittest.TestCase):
         rows = data["prs"]
         self.assertEqual(len(rows), len({(r, n) for r, n, *_ in rows}))
         self.assertFalse(any(r.lower().startswith("helmipradita/") for r, *_ in rows))
-        hidden = {r.lower() for r in json.loads(Path("config/excluded.json").read_text())}
+        hidden = {
+            r.lower() for r in json.loads(Path("config/excluded.json").read_text())
+        }
         self.assertFalse(any(r.lower() in hidden for r, *_ in rows))
         images = render.cached(profile.WALL)
         self.assertEqual(set(images), set(data["owners"]))
@@ -46,6 +48,36 @@ class ProfileTests(unittest.TestCase):
         before["prs"].append(["sample/project", 3, "2026-12-12", "Missing"])
         with self.assertRaisesRegex(ValueError, "Unexpected drop"):
             github_api.fetch(before, {"sample": "cached"})
+
+    def test_organization_badges_aggregate_repositories(self):
+        data = {
+            "owners": {
+                "nestjs": "Organization",
+                "gofiber": "Organization",
+                "person": "User",
+            },
+            "prs": [
+                ["nestjs/cli", 1, "2026-01-01", "First"],
+                ["nestjs/docs", 1, "2026-01-02", "Second"],
+                ["gofiber/fiber", 1, "2026-01-03", "Third"],
+                ["person/cli", 1, "2026-01-04", "Fourth"],
+            ],
+        }
+        images = dict.fromkeys(data["owners"], "data:image/png;base64,AA==")
+        files = profile.build(data, images, 2026)
+        readme = files[Path("README.md")]
+        self.assertIn(
+            "**4 merged pull requests** across **4 public repositories**", readme
+        )
+        self.assertIn("org%3Anestjs+author%3Ahelmipradita", readme)
+        badges = readme.split("<pre>")[1].split("</pre>")[0]
+        self.assertEqual(len(badges.splitlines()), 1)
+        self.assertEqual(badges.count("<a href="), 2)
+        self.assertIn("</a> <a ", badges)
+        self.assertEqual(badges.count('src="assets/badges/'), 2)
+        self.assertIn("NestJS · 2 PRs", files[Path("assets/badges/nestjs.svg")])
+        self.assertIn("GoFiber · 1 PR<", files[Path("assets/badges/gofiber.svg")])
+        self.assertNotIn("person.svg", readme)
 
     def test_markers(self):
         source = "abc<!-- A:START -->old<!-- A:END -->xyz"

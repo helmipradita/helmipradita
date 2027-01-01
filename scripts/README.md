@@ -9,11 +9,11 @@ Run commands from the repository root with Python 3.11+.
 
 The GitHub workflow runs at 00:00 UTC (07:00 Jakarta) or manually on the default branch. It commits changed output after tests pass. Branch protection must allow the workflow to push. A falling PR count stops the refresh for review. Check for removed or newly private repositories before updating the baseline. Delete the local wall before an online rebuild to refresh cached avatars.
 
-Edit the profile outside generated markers. Configure project labels and colors in `config/featured.json`, archive groups by owner in `config/categories.json`, verified awards in `config/recognition.json`, and repositories to hide in `config/excluded.json`. Check award evidence manually before adding a badge. The wall counts distinct owners, including individuals. GitHub Stats, Top Languages and Streak are external cards maintained directly in the README.
+Edit the profile outside generated markers. Configure featured GitHub organization logins, labels and colors in `config/featured.json`, archive groups by owner in `config/categories.json`, verified awards in `config/recognition.json`, and repositories to hide in `config/excluded.json`. Check award evidence manually before adding a badge. The wall counts distinct owners, including individuals. GitHub Stats, Top Languages and Streak are external cards maintained directly in the README.
 
 ## Recognition review, 2026-12-31
 
 Screened 87 public project READMEs, 67 available contribution guides and up to 100 recent issue/PR titles per repository for contributor programs, badges, Hacktoberfest and Holopin. This covers public project material only. Older discussions and private community awards may be missing.
 
 - Flisk lists seat 37 in [the founding roster](https://github.com/flisk-sh/flisk-cli/issues/60). The [Hall of Fame comment](https://github.com/flisk-sh/flisk-cli/pull/663#issuecomment-7681251143) records the first PR. Its count is historical.
-- Holopin remains linked to the public board. Project PR counts come from the public GitHub search snapshot.
+- Holopin remains linked to the public board. Organization badges count merged PRs across the featured organization’s public repositories after exclusions. They use the owner avatars cached in the wall. The archive keeps per-repository counts and the annual overview. Mark older awards with `"historical": true` to move them into the expandable section.
