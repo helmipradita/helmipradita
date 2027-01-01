@@ -70,8 +70,11 @@ class ProfileTests(unittest.TestCase):
             "**4 merged pull requests** across **4 public repositories**", readme
         )
         self.assertIn("org%3Anestjs+author%3Ahelmipradita", readme)
-        badges = readme.split("<pre>")[1].split("</pre>")[0]
-        self.assertEqual(len(badges.splitlines()), 1)
+        section = readme.split("<!-- CONTRIBUTIONS:START -->")[1].split(
+            "<!-- CONTRIBUTIONS:END -->"
+        )[0]
+        self.assertNotIn("<pre>", section)
+        badges = section.split("<p>")[1].split("</p>")[0]
         self.assertEqual(badges.count("<a href="), 2)
         self.assertIn("</a> <a ", badges)
         self.assertEqual(badges.count('src="assets/badges/'), 2)

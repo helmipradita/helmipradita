@@ -25,7 +25,6 @@ h1:first-child { margin-top:0 }
 a { color:var(--link); text-decoration:none }
 a:hover { text-decoration:underline }
 img { max-width:100%; height:auto; vertical-align:middle; margin:2px 0 }
-pre { overflow-x:auto; padding:16px; background:var(--alt); border-radius:6px; font:13px monospace }
 table { border-collapse:collapse; display:block; overflow:auto }
 th,td { padding:6px 13px; border:1px solid var(--border) }
 tr:nth-child(even) { background:var(--alt) }

@@ -127,8 +127,7 @@ def build(data, images, year):
             f'<img src="{path}" alt="{escape(name)} · {count}"></a>'
         )
     body = [
-        # Preserve one scrollable line without shrinking individual badges.
-        "<pre>" + " ".join(badges) + "</pre>" if badges else "",
+        "<p>" + " ".join(badges) + "</p>" if badges else "",
         "**[Browse the contribution archive →](CONTRIBUTIONS.md)**",
         (
             f"<details>\n<summary>Project owners · {len(owners)} accounts</summary>\n\n"
