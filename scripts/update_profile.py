@@ -9,6 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import github_api
+import tracker_badges
 import render
 
 DATA = Path("data/contributions.json")
@@ -158,6 +159,8 @@ def build(data, images, year):
             )
     for section, links in awards.items():
         readme = replace(readme, section, "\n".join(links))
+    if "tracker" in data:
+        readme = tracker_badges.render(readme, (len(rows), *data["tracker"]))
     files[Path("README.md")] = readme
     return files
 
@@ -169,7 +172,9 @@ def main():
     data = json.loads(DATA.read_text()) if DATA.exists() else {}
     images = render.cached(WALL)
     if not args.offline:
-        data = github_api.fetch(data, images)
+        merged, other = tracker_badges.snapshot()
+        data = github_api.fetch(data, images, merged)
+        data["tracker"] = other
     files = build(data, images, data["year"])
     for path, content in files.items():
         if path.suffix == ".svg":

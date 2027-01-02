@@ -19,12 +19,12 @@ class TrackerTests(unittest.TestCase):
 
     @patch("tracker_badges.api")
     def test_filters_and_incomplete_results(self, api):
-        items = [dict(id=i, user={"login": badges.USER}, title=title,
+        items = [dict(id=i, number=i + 1, user={"login": badges.USER}, title=title,
                       repository_url="https://api.github.com/repos/example/repo",
                       state="closed", pull_request={"merged_at": "2026-01-01"})
                  for i, title in enumerate(["fix", "Badge sync"])]
         api.return_value = dict(total_count=2, items=items, incomplete_results=False)
-        self.assertEqual(badges.counts(), (1, 0, 0))
+        self.assertEqual(badges.snapshot(), ([["example/repo", 1, "2026-01-01", "fix"]], (0, 0)))
         api.return_value["incomplete_results"] = True
         with self.assertRaises(ValueError):
-            badges.counts()
+            badges.snapshot()

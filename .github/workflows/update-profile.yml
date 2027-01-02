@@ -22,7 +22,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/update_profile.py
-          python3 scripts/tracker_badges.py
       - name: Check generated profile
         run: python3 -m unittest discover -s tests
       - name: Publish changed files

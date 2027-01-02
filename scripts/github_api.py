@@ -52,10 +52,10 @@ def collect(start=date(2008, 1, 1), end=None):
     return list(rows.values())
 
 
-def fetch(previous, images):
+def fetch(previous, images, merged=None):
     hidden = {r.lower() for r in json.loads(Path("config/excluded.json").read_text())}
     rows = sorted(
-        (r for r in collect() if r[0].lower() not in hidden),
+        (r for r in (collect() if merged is None else merged) if r[0].lower() not in hidden),
         key=lambda x: (x[2], x[0], x[1]),
         reverse=True,
     )

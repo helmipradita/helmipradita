@@ -1,12 +1,12 @@
 """Refresh the tracked PR badge using the tracker's public search filters."""
 import re
-from pathlib import Path
 from github_api import USER, api
 
 BASE = "https://oss-tracker-profile-readme.helmipraditaa.workers.dev/v1/"
 
 
-def counts():
+def snapshot():
+    rows = []
     seen = set()
     totals = {"merged": 0, "open": 0, "closed": 0}
     total = None
@@ -30,9 +30,13 @@ def counts():
             ):
                 continue
             state = "merged" if item["pull_request"]["merged_at"] else item["state"]
+            if state == "merged":
+                repo = item["repository_url"].split("/repos/")[1]
+                day = item["pull_request"]["merged_at"][:10]
+                rows.append([repo, item["number"], day, item["title"]])
             totals[state] += 1
         if len(seen) == total:
-            return totals["merged"], totals["open"], totals["closed"]
+            return rows, (totals["open"], totals["closed"])
         page += 1
 
 
@@ -50,8 +54,3 @@ def render(text, values):
     alt = f"Tracked {sum(values)}, merged {merged}, open {opened}, closed {closed}"
     url = f"{BASE}{merged}-{opened}-{closed}.svg"
     return text.split(start)[0] + f"{start}\n\n![{alt}]({url})\n\n{end}" + text.split(end)[1]
-
-
-if __name__ == "__main__":
-    path = Path("README.md")
-    path.write_text(render(path.read_text(), counts()))
