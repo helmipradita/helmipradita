@@ -41,11 +41,9 @@ I build backend services, automate cloud infrastructure, and improve observabili
 
 | Category | Stack |
 | :--- | :--- |
-| **Languages** | ![Go](assets/stack/go.svg) ![TypeScript](assets/stack/typescript.svg) ![PHP](assets/stack/php.svg) ![Python](assets/stack/python.svg) ![Bash](assets/stack/bash.svg) |
-| **Backend** | ![Node.js](assets/stack/node-js.svg) ![NestJS](assets/stack/nestjs.svg) ![GoFiber](assets/stack/gofiber.svg) ![Laravel](assets/stack/laravel.svg) |
-| **Storage & streaming** | ![PostgreSQL](assets/stack/postgresql.svg) ![Redis](assets/stack/redis.svg) ![MinIO](assets/stack/minio.svg) ![Apache Kafka](assets/stack/apache-kafka.svg) |
-| **Cloud & infrastructure** | ![Docker](assets/stack/docker.svg) ![Terraform](assets/stack/terraform.svg) ![Ansible](assets/stack/ansible.svg) ![Traefik](assets/stack/traefik.svg) ![Cloudflare Workers](assets/stack/cloudflare-workers.svg) |
-| **Observability** | ![OpenTelemetry](assets/stack/opentelemetry.svg) ![Prometheus](assets/stack/prometheus.svg) ![Grafana](assets/stack/grafana.svg) |
+| **Backend, Architecture & Testing** | ![Node.js](assets/stack/node-js.svg) ![TypeScript](assets/stack/typescript.svg) ![Express.js](assets/stack/express-js.svg) ![NestJS](assets/stack/nestjs.svg) ![Go](assets/stack/go.svg) ![GoFiber](assets/stack/gofiber.svg) ![Laravel](assets/stack/laravel.svg) ![PHP](assets/stack/php.svg) ![Python](assets/stack/python.svg) ![Prisma ORM](assets/stack/prisma-orm.svg) ![REST API](assets/stack/rest-api.svg) ![WebSocket](assets/stack/websocket.svg) ![Jest](assets/stack/jest.svg) ![Swagger](assets/stack/swagger.svg) ![Postman](assets/stack/postman.svg) |
+| **Data, Streaming & Observability** | ![PostgreSQL](assets/stack/postgresql.svg) ![MySQL](assets/stack/mysql.svg) ![Redis](assets/stack/redis.svg) ![BullMQ](assets/stack/bullmq.svg) ![Apache Kafka](assets/stack/apache-kafka.svg) ![MinIO](assets/stack/minio.svg) ![Prometheus](assets/stack/prometheus.svg) ![Grafana](assets/stack/grafana.svg) ![Loki](assets/stack/loki.svg) ![Tempo](assets/stack/tempo.svg) ![OpenTelemetry](assets/stack/opentelemetry.svg) |
+| **Cloud, DevOps & Frontend** | ![AWS](assets/stack/aws.svg) ![Docker](assets/stack/docker.svg) ![Kubernetes](assets/stack/kubernetes.svg) ![Terraform](assets/stack/terraform.svg) ![Ansible](assets/stack/ansible.svg) ![Jenkins](assets/stack/jenkins.svg) ![Proxmox VE](assets/stack/proxmox-ve.svg) ![Traefik](assets/stack/traefik.svg) ![Nginx](assets/stack/nginx.svg) ![Linux](assets/stack/linux.svg) ![Cloudflare](assets/stack/cloudflare.svg) ![GitHub Actions](assets/stack/github-actions.svg) ![Git](assets/stack/git.svg) ![React](assets/stack/react.svg) ![Next.js](assets/stack/next-js.svg) ![Tailwind CSS](assets/stack/tailwind-css.svg) |
 
 <!-- STACK:END -->
 

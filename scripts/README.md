@@ -19,6 +19,8 @@ The generator renders both groups offline. It writes the same 20px label to `ass
 
 The white SVG paths in `config/icons.json` use a 24 × 24 viewBox. Standard paths come from [Simple Icons](https://github.com/simple-icons/simple-icons) via [Shields.io](https://shields.io/docs/logos). GoFiber uses the Go icon. The small Flisk, Floci, Pest and Ping.gg symbols are custom approximations based on the public organization avatars. The Pest symbol uses a stylized P for readability at 14px.
 
+The three stack groups follow [the portfolio](https://helmipradita.dev/tech-stack). Additional glyphs come from Simple Icons 16.42.0 and the portfolio’s AWS, Loki, Tempo and BullMQ artwork. The REST API and WebSocket badges use custom symbols. See the [Devicon license](../assets/stack/LICENSE.txt).
+
 ## Recognition review, 2026-12-31
 
 Screened 87 public project READMEs, 67 available contribution guides and up to 100 recent issue/PR titles per repository for contributor programs, badges, Hacktoberfest and Holopin. This covers public project material only. Older discussions and private community awards may be missing.
