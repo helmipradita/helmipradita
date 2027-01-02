@@ -8,21 +8,7 @@ I build backend services, automate cloud infrastructure, and improve observabili
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-helmipradita-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/helmipradita)
 [![Email](https://img.shields.io/badge/Email-helmipraditaa%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:helmipraditaa@gmail.com)
 
-## Open source
-
-<!-- SUMMARY:START -->
-
-**141 merged pull requests** across **86 public repositories** owned by 38 organizations and 12 individual accounts.
-
-<!-- SUMMARY:END -->
-
-<!-- oss-tracker:start -->
-
-![Tracked 260, merged 141, open 52, closed 67](https://oss-tracker-profile-readme.helmipraditaa.workers.dev/v1/141-52-67.svg)
-
-<!-- oss-tracker:end -->
-
-### Selected contributions
+## Selected contributions
 
 | Project | What changed |
 | :--- | :--- |

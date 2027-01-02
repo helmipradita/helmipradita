@@ -7,15 +7,19 @@ import tracker_badges as badges
 
 
 class TrackerTests(unittest.TestCase):
-    def test_isolated_and_repeatable(self):
-        original = "## Open source\n<!-- SUMMARY:END -->\n\n### Selected contributions"
-        rendered = badges.render(original, (140, 53, 67))
-        self.assertIn("Tracked 260", rendered)
-        self.assertIn("/140-53-67.svg", rendered)
-        self.assertTrue(rendered.endswith("### Selected contributions"))
-        self.assertEqual(rendered, badges.render(rendered, (140, 53, 67)))
-        with self.assertRaises(ValueError):
-            badges.render(rendered + "<!-- oss-tracker:end -->", (1, 2, 3))
+    def test_refresh_keeps_profile_compact(self):
+        from pathlib import Path
+        import json
+        import render
+        import update_profile as profile
+
+        data = json.loads(profile.DATA.read_text())
+        data["tracker"] = [53, 67]
+        text = profile.build(data, render.cached(profile.WALL), data["year"])[Path("README.md")]
+        for marker in ("## Open source", "<!-- SUMMARY:", "oss-tracker:", "![Tracked "):
+            self.assertNotIn(marker, text)
+        self.assertIn("Browse the contribution archive", text)
+        self.assertIn("Project owners", text)
 
     @patch("tracker_badges.api")
     def test_filters_and_incomplete_results(self, api):

@@ -1,8 +1,6 @@
-"""Refresh the tracked PR badge using the tracker's public search filters."""
+"""Collect public PRs for the contribution archive and website."""
 import re
 from github_api import USER, api
-
-BASE = "https://oss-tracker-profile-readme.helmipraditaa.workers.dev/v1/"
 
 
 def snapshot():
@@ -38,19 +36,3 @@ def snapshot():
         if len(seen) == total:
             return rows, (totals["open"], totals["closed"])
         page += 1
-
-
-def render(text, values):
-    merged, opened, closed = values
-    start, end = "<!-- oss-tracker:start -->", "<!-- oss-tracker:end -->"
-    anchor = "<!-- SUMMARY:END -->"
-    if text.count(anchor) != 1:
-        raise ValueError("Missing summary")
-    if start not in text and end not in text:
-        text = text.replace(anchor, f"{anchor}\n\n{start}\n{end}")
-    if (text.count(start) != 1 or text.count(end) != 1
-            or not text.index(anchor) < text.index(start) < text.index(end)):
-        raise ValueError("Unexpected badge markers")
-    alt = f"Tracked {sum(values)}, merged {merged}, open {opened}, closed {closed}"
-    url = f"{BASE}{merged}-{opened}-{closed}.svg"
-    return text.split(start)[0] + f"{start}\n\n![{alt}]({url})\n\n{end}" + text.split(end)[1]

@@ -92,9 +92,7 @@ class ProfileTests(unittest.TestCase):
         images = dict.fromkeys(data["owners"], "data:image/png;base64,AA==")
         files = profile.build(data, images, 2026)
         readme = files[Path("README.md")]
-        self.assertIn(
-            "**4 merged pull requests** across **4 public repositories**", readme
-        )
+        self.assertNotIn("merged pull requests** across", readme)
         self.assertIn("org%3Anestjs+author%3Ahelmipradita", readme)
         section = readme.split("<!-- CONTRIBUTIONS:START -->")[1].split(
             "<!-- CONTRIBUTIONS:END -->"

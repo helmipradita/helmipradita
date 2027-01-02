@@ -109,12 +109,7 @@ def build(data, images, year):
             summary,
         ),
     }
-    readme = replace(
-        Path("README.md").read_text(),
-        "SUMMARY",
-        f"**{len(rows)} merged pull requests** across **{len(grouped)} public repositories** "
-        f"owned by {len(orgs)} organizations and {len(owners) - len(orgs)} individual accounts.",
-    )
+    readme = Path("README.md").read_text()
     stack = ["| Category | Stack |", "| :--- | :--- |"]
     for category, names in config["stack"].items():
         labels = []
@@ -159,8 +154,6 @@ def build(data, images, year):
             )
     for section, links in awards.items():
         readme = replace(readme, section, "\n".join(links))
-    if "tracker" in data:
-        readme = tracker_badges.render(readme, (len(rows), *data["tracker"]))
     files[Path("README.md")] = readme
     return files
 
