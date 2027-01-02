@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="20" viewBox="0 0 100 20" role="img" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle" text-rendering="geometricPrecision">
-<title>Floci · 5 PRs</title>
+<title>Floci · 6 PRs</title>
 <g>
 <rect width="55" height="20" fill="#2755BC"/>
 <svg x="5" y="3" width="14" height="14" viewBox="0 0 24 24"><path d="M6.1 20a6 6 0 0 1-1-11.9A7.5 7.5 0 0 1 19.5 8 6 6 0 0 1 24 14a.9.9 0 0 1-1.8 0 4.2 4.2 0 0 0-4.3-4.2A5.8 5.8 0 0 0 6.4 10 4.1 4.1 0 0 0 6 18.2h10a.9.9 0 0 1 0 1.8zM24 18a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0"/></svg>
 <text x="36.5" y="14" textLength="27">Floci</text>
 </g>
-<rect x="55" width="45" height="20" fill="#24292F"/><text x="77.5" y="14">5 PRs</text>
+<rect x="55" width="45" height="20" fill="#24292F"/><text x="77.5" y="14">6 PRs</text>
 </svg>

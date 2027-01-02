@@ -7,6 +7,18 @@
       "perf(architecture): skip repeated dense layouts that cannot improve the score"
     ],
     [
+      "floci-io/floci",
+      13328,
+      "2027-01-01",
+      "fix(sagemaker): fail endpoint startup for unsupported multi-container models"
+    ],
+    [
+      "crisptech/pixport",
+      33,
+      "2027-01-01",
+      "Preserve EXR comments and owner and report omitted channels and parts"
+    ],
+    [
       "flisk-sh/flisk-import",
       202,
       "2026-12-31",

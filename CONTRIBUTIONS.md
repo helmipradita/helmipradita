@@ -2,7 +2,7 @@
 
 [Back to profile](README.md)
 
-![137 merged PRs across 85 repositories](assets/contributions/overview.svg)
+![139 merged PRs across 86 repositories](assets/contributions/overview.svg)
 
 Selected public repositories outside my account. Merge dates are in UTC.
 
@@ -19,6 +19,12 @@ Selected public repositories outside my account. Merge dates are in UTC.
 | Merged | Pull request |
 | --- | --- |
 | 2026-12-22 | [#812](https://github.com/eclipse-paho/paho.mqtt.golang/pull/812) fix&#40;status&#41;: keep disconnect completion channel separate from actionCompleted |
+
+### [floci-io/floci](https://github.com/floci-io/floci) · 1
+
+| Merged | Pull request |
+| --- | --- |
+| 2027-01-01 | [#13328](https://github.com/floci-io/floci/pull/13328) fix&#40;sagemaker&#41;: fail endpoint startup for unsupported multi-container models |
 
 ### [floci-io/floci-gcp](https://github.com/floci-io/floci-gcp) · 2
 
@@ -477,10 +483,11 @@ Selected public repositories outside my account. Merge dates are in UTC.
 | 2026-12-07 | [#54](https://github.com/crisptech/Latheport/pull/54) Fix notebook backtick fences and render Markdown outputs in HTML |
 | 2026-12-06 | [#15](https://github.com/crisptech/Latheport/pull/15) fix&#40;notebooks&#41;: render Markdown cell attachments as data URIs |
 
-### [crisptech/pixport](https://github.com/crisptech/pixport) · 1
+### [crisptech/pixport](https://github.com/crisptech/pixport) · 2
 
 | Merged | Pull request |
 | --- | --- |
+| 2027-01-01 | [#33](https://github.com/crisptech/pixport/pull/33) Preserve EXR comments and owner and report omitted channels and parts |
 | 2026-12-08 | [#23](https://github.com/crisptech/pixport/pull/23) Refuse overwriting input when source and output are the same file |
 
 ### [cristianEncarnacion/ferroreport](https://github.com/cristianEncarnacion/ferroreport) · 1
