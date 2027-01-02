@@ -1,6 +1,12 @@
 {
   "prs": [
     [
+      "gnoviawan/troupe",
+      3967,
+      "2027-01-02",
+      "fix(rune): defer queued-message error toast until agent sign-in finishes"
+    ],
+    [
       "tt-a1i/archify",
       2267,
       "2027-01-01",
@@ -895,7 +901,7 @@
   },
   "year": 2027,
   "tracker": [
-    53,
+    52,
     67
   ]
 }

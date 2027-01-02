@@ -2,7 +2,7 @@
 
 [Back to profile](README.md)
 
-![140 merged PRs across 86 repositories](assets/contributions/overview.svg)
+![141 merged PRs across 86 repositories](assets/contributions/overview.svg)
 
 Selected public repositories outside my account. Merge dates are in UTC.
 
@@ -503,10 +503,11 @@ Selected public repositories outside my account. Merge dates are in UTC.
 | --- | --- |
 | 2026-12-10 | [#1453](https://github.com/DietrichGebert/ponytail/pull/1453) fix&#40;hooks&#41;: run shared launchers in Windows PowerShell and cmd.exe |
 
-### [gnoviawan/troupe](https://github.com/gnoviawan/troupe) · 6
+### [gnoviawan/troupe](https://github.com/gnoviawan/troupe) · 7
 
 | Merged | Pull request |
 | --- | --- |
+| 2027-01-02 | [#3967](https://github.com/gnoviawan/troupe/pull/3967) fix&#40;rune&#41;: defer queued-message error toast until agent sign-in finishes |
 | 2026-12-27 | [#2963](https://github.com/gnoviawan/troupe/pull/2963) fix&#40;acp&#41;: reserve capacity atomically before marking task graph runs Running |
 | 2026-12-25 | [#3101](https://github.com/gnoviawan/troupe/pull/3101) fix&#40;git&#41;: clear inherited repository env vars in git&#95;tracker |
 | 2026-12-15 | [#2843](https://github.com/gnoviawan/troupe/pull/2843) fix&#40;rune&#41;: toast only after the installed agent config is saved |
