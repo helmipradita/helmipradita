@@ -833,6 +833,12 @@
       407,
       "2026-10-29",
       "ci: remove redundant linter workflow"
+    ],
+    [
+      "nestjs/awesome-nestjs",
+      406,
+      "2026-10-28",
+      "chore: remove dead, archived, and duplicate resources"
     ]
   ],
   "owners": {
@@ -887,5 +893,9 @@
     "xendit": "Organization",
     "zzet": "User"
   },
-  "year": 2027
+  "year": 2027,
+  "tracker": [
+    53,
+    67
+  ]
 }

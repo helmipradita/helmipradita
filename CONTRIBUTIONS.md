@@ -2,7 +2,7 @@
 
 [Back to profile](README.md)
 
-![139 merged PRs across 86 repositories](assets/contributions/overview.svg)
+![140 merged PRs across 86 repositories](assets/contributions/overview.svg)
 
 Selected public repositories outside my account. Merge dates are in UTC.
 
@@ -202,11 +202,12 @@ Selected public repositories outside my account. Merge dates are in UTC.
 | --- | --- |
 | 2026-12-22 | [#188](https://github.com/nestjs/authentication/pull/188) fix: respect explicit request in cross-origin sign-in checks |
 
-### [nestjs/awesome-nestjs](https://github.com/nestjs/awesome-nestjs) · 1
+### [nestjs/awesome-nestjs](https://github.com/nestjs/awesome-nestjs) · 2
 
 | Merged | Pull request |
 | --- | --- |
 | 2026-10-29 | [#407](https://github.com/nestjs/awesome-nestjs/pull/407) ci: remove redundant linter workflow |
+| 2026-10-28 | [#406](https://github.com/nestjs/awesome-nestjs/pull/406) chore: remove dead, archived, and duplicate resources |
 
 ### [nestjs/axios](https://github.com/nestjs/axios) · 1
 
